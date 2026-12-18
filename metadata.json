@@ -1,0 +1,6 @@
+{
+  "name": "My Team",
+  "description": "Manage daily team attendance, per-day monthly salary calculations, PhonePe UPI payouts, WhatsApp receipts, and live-formula monthly Excel reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

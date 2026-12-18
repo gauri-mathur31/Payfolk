@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">My Team</string>
+    <string name="tab_attendance">Attendance</string>
+    <string name="tab_reports">Reports</string>
+    <string name="tab_team">Team</string>
+    <string name="search_members_hint">Search team members…</string>
+    <string name="back_content_desc">Navigate back</string>
+    <string name="prev_date_desc">Previous day</string>
+    <string name="next_date_desc">Next day</string>
+    <string name="prev_month_desc">Previous month</string>
+    <string name="next_month_desc">Next month</string>
+    <string name="open_member_details_desc">View salary and payout details</string>
+    <string name="status_full_day">Full Day</string>
+    <string name="status_half_day">Half Day</string>
+    <string name="status_absent">Absent</string>
+    <string name="status_ot_full">OT Full</string>
+    <string name="status_ot_half">OT Half</string>
+    <string name="salary_payout_title">Salary &amp; Payout</string>
+    <string name="monthly_report_title">Monthly Excel Report</string>
+    <string name="team_directory_title">Team &amp; Settings</string>
+    <string name="pay_via_phonepe">Pay via PhonePe</string>
+    <string name="export_excel_cta">Export Monthly Excel (.xlsx)</string>
+    <string name="add_team_member">+ Add Team Member</string>
+</resources>
