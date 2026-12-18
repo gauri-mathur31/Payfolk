@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0F5C54" />
+  <title>My Team — Download Android App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F7F5;
+      --surface: #FFFFFF;
+      --surface-muted: #EFF3F1;
+      --teal: #0F5C54;
+      --teal-dark: #0B4640;
+      --teal-soft: #E1EFEA;
+      --amber: #B26A00;
+      --amber-soft: #FFF5E0;
+      --purple: #5F259F;
+      --text: #182220;
+      --text-muted: #5A6864;
+      --border: #E0E7E4;
+      --shadow: 0 12px 32px rgba(15, 92, 84, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .app-badge {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 16px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #15756B, #0F5C54);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(15, 92, 84, 0.25);
+    }
+
+    h1, h2, h3 {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .pill.neutral {
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 1.04rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      margin-top: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      color: var(--teal);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .status-note.ready {
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    .setup-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--amber-soft);
+      border: 1px solid #F2D8A7;
+      text-align: left;
+    }
+
+    .setup-box p {
+      font-size: 0.88rem;
+      color: #6B4200;
+      margin-bottom: 10px;
+    }
+
+    .setup-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .setup-input {
+      flex: 1 1 200px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #DFC28C;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .setup-save {
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-text strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .step-text span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .feature-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .feature-item strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .feature-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 440px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero-card">
+      <div class="app-badge" aria-hidden="true">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" fill="#FFFFFF"/>
+        </svg>
+      </div>
+      <h1 class="hero-title">My Team</h1>
+      <p class="hero-subtitle">Daily attendance, per-day salary tracking, PhonePe UPI payouts &amp; Excel reports for your team.</p>
+
+      <div class="pill-row">
+        <span class="pill">Android APK</span>
+        <span class="pill neutral">Android 7.0+</span>
+        <span class="pill neutral">Owner-Only App</span>
+      </div>
+
+      <a id="downloadBtn" class="btn-primary hidden" href="./MyTeam.apk" download="MyTeam.apk">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 4v-2h14v2H5z" fill="currentColor"/>
+        </svg>
+        <span id="downloadBtnText">Download My Team (.apk)</span>
+      </a>
+
+      <a id="releasesBtn" class="btn-secondary hidden" href="#" target="_blank" rel="noopener">
+        View All Releases on GitHub
+      </a>
+
+      <p id="statusNote" class="status-note">Checking latest APK download...</p>
+
+      <div id="setupBox" class="setup-box hidden">
+        <p><strong>Connect your GitHub repo</strong> to activate the download button (for example: <code>username/my-team</code>):</p>
+        <form id="setupForm" class="setup-form">
+          <input
+            id="repoInput"
+            class="setup-input"
+            type="text"
+            placeholder="username/repo or GitHub URL"
+            aria-label="GitHub repository"
+            required
+          />
+          <button type="submit" class="setup-save">Link Download</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">How to install on your Android phone</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Download the APK file</strong>
+            <span>Tap <b>Download My Team (.apk)</b> above to save <code>MyTeam.apk</code> to your phone.</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Open the downloaded file</strong>
+            <span>Tap the notification when the download finishes, or open <code>MyTeam.apk</code> from your <b>Files / Downloads</b> app.</span>
+          </div>
+        </li>
+        <li class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>Allow app installation once</strong>
+            <span>If Android asks for permission, tap <b>Settings</b>, turn on <b>Allow from this source</b>, go back, and tap <b>Install</b>.</span>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Included in My Team</h2>
+      <div class="features">
+        <div class="feature-item">
+          <strong>1-Tap Attendance</strong>
+          <span>Defaults to Full Day so you only mark Half Days, Absences &amp; Overtime.</span>
+        </div>
+        <div class="feature-item">
+          <strong>Live Salary Math</strong>
+          <span>Automatic per-day deductions, overtime bonuses &amp; remaining balance.</span>
+        </div>
+        <div class="feature-item">
+          <strong>PhonePe &amp; UPI QR</strong>
+          <span>Pay directly via PhonePe UPI deep link or view scannable UPI QR codes.</span>
+        </div>
+        <div class="feature-item">
+          <strong>WhatsApp &amp; Excel</strong>
+          <span>Send formatted WhatsApp receipts &amp; export 3-tab <code>.xlsx</code> reports.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var BUILD_REPO = "__GITHUB_REPO__";
+      var downloadBtn = document.getElementById("downloadBtn");
+      var downloadBtnText = document.getElementById("downloadBtnText");
+      var releasesBtn = document.getElementById("releasesBtn");
+      var statusNote = document.getElementById("statusNote");
+      var setupBox = document.getElementById("setupBox");
+      var setupForm = document.getElementById("setupForm");
+      var repoInput = document.getElementById("repoInput");
+
+      function normalizeRepo(raw) {
+        if (!raw || raw.indexOf("__GITHUB_REPO") !== -1) return "";
+        var trimmed = raw.trim().replace(/\.git$/i, "").replace(/\/+$/, "");
+        var match = trimmed.match(/github\.com[/:]([^/]+\/[^/]+)/i);
+        if (match && match[1]) return match[1];
+        if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed)) return trimmed;
+        return "";
+      }
+
+      function getConfiguredRepo() {
+        var params = new URLSearchParams(window.location.search);
+        var fromQuery = normalizeRepo(params.get("repo") || "");
+        if (fromQuery) {
+          try { localStorage.setItem("myteam_github_repo", fromQuery); } catch (_) {}
+          return fromQuery;
+        }
+        var fromBuild = normalizeRepo(BUILD_REPO);
+        if (fromBuild) return fromBuild;
+        try {
+          return normalizeRepo(localStorage.getItem("myteam_github_repo") || "");
+        } catch (_) {
+          return "";
+        }
+      }
+
+      function showReleaseDownload(repo) {
+        var apkUrl = "https://github.com/" + repo + "/releases/latest/download/MyTeam.apk";
+        var releasePageUrl = "https://github.com/" + repo + "/releases/latest";
+        downloadBtn.href = apkUrl;
+        downloadBtn.setAttribute("download", "MyTeam.apk");
+        downloadBtn.classList.remove("hidden");
+        downloadBtnText.textContent = "Download My Team (.apk)";
+        releasesBtn.href = releasePageUrl;
+        releasesBtn.classList.remove("hidden");
+        setupBox.classList.add("hidden");
+        statusNote.textContent = "Ready — downloads the latest build from GitHub Releases (" + repo + ").";
+        statusNote.classList.add("ready");
+      }
+
+      function showLocalNetlifyDownload(repo) {
+        downloadBtn.href = "./MyTeam.apk";
+        downloadBtn.setAttribute("download", "MyTeam.apk");
+        downloadBtn.classList.remove("hidden");
+        downloadBtnText.textContent = "Download My Team (.apk)";
+        if (repo) {
+          releasesBtn.href = "https://github.com/" + repo + "/releases/latest";
+          releasesBtn.classList.remove("hidden");
+        }
+        setupBox.classList.add("hidden");
+        statusNote.textContent = "Ready — hosted directly on Netlify for fast mobile download.";
+        statusNote.classList.add("ready");
+      }
+
+      var configuredRepo = getConfiguredRepo();
+
+      fetch("./MyTeam.apk", { method: "HEAD" })
+        .then(function (res) {
+          if (res.ok) {
+            showLocalNetlifyDownload(configuredRepo);
+          } else if (configuredRepo) {
+            showReleaseDownload(configuredRepo);
+          } else {
+            statusNote.textContent = "Link your GitHub repository once to enable the APK download button.";
+            setupBox.classList.remove("hidden");
+          }
+        })
+        .catch(function () {
+          if (configuredRepo) {
+            showReleaseDownload(configuredRepo);
+          } else {
+            statusNote.textContent = "Link your GitHub repository once to enable the APK download button.";
+            setupBox.classList.remove("hidden");
+          }
+        });
+
+      setupForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var repo = normalizeRepo(repoInput.value);
+        if (!repo) {
+          statusNote.textContent = "Please enter a valid GitHub repo like username/my-team.";
+          return;
+        }
+        try { localStorage.setItem("myteam_github_repo", repo); } catch (_) {}
+        var url = new URL(window.location.href);
+        url.searchParams.set("repo", repo);
+        window.history.replaceState({}, "", url.toString());
+        showReleaseDownload(repo);
+      });
+    })();
+  </script>
+</body>
+</html>
